@@ -16,7 +16,7 @@
   --error:#ef4444; --warn:#f59e0b; --radius:16px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth}
 body{
   font-family:'Inter',-apple-system,sans-serif;background:var(--bg);
   color:var(--text);line-height:1.65;min-height:100vh;overflow-x:hidden;
@@ -45,6 +45,7 @@ header{
   display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;
   background:linear-gradient(135deg,var(--primary),var(--primary-2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-decoration:none;
 }
 .logo-dot{
   width:10px;height:10px;border-radius:50%;
@@ -57,10 +58,16 @@ header{
   color:var(--muted);transition:.2s;
 }
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active{color:var(--primary);background:rgba(6,182,212,.12)}
 
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
 
-.hero{padding:70px 0 50px;text-align:center}
+/* ====== PAGES ====== */
+.page{display:none;padding-bottom:40px}
+.page.active{display:block}
+
+/* ====== HERO ====== */
+.hero{padding:60px 0 40px;text-align:center}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;
   border:1px solid var(--border);border-radius:100px;
@@ -84,6 +91,27 @@ header{
   max-width:620px;margin:0 auto 30px;
 }
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ====== QUICK GRID (accueil) ====== */
+.quick-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;padding:20px 0 40px;
+}
+.quick-card{
+  display:block;padding:24px 20px;text-align:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);transition:.25s;color:var(--text);
+}
+.quick-card:hover{
+  transform:translateY(-4px);border-color:var(--primary);
+  background:rgba(6,182,212,.06);
+  box-shadow:0 8px 24px rgba(6,182,212,.15);
+}
+.quick-icon{font-size:2.6rem;display:block;margin-bottom:10px;line-height:1}
+.quick-card h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.quick-card p{font-size:.85rem;color:var(--muted);margin:0}
+
+/* ====== BUTTONS ====== */
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;
@@ -101,7 +129,8 @@ header{
 }
 .btn-secondary:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
 
-.annonce-wrap{padding:0 0 40px;display:none}
+/* ====== ANNONCE ====== */
+.annonce-wrap{padding:0 0 30px;display:none}
 .annonce-banner{
   background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.04));
   border:1px solid rgba(245,158,11,.3);border-radius:var(--radius);
@@ -114,6 +143,7 @@ header{
 }
 .annonce-content p{color:var(--text);white-space:pre-wrap;word-break:break-word}
 
+/* ====== SECTION HEAD ====== */
 .section{padding:40px 0}
 .section-head{margin-bottom:26px}
 .section-head .eyebrow{
@@ -123,11 +153,20 @@ header{
 .section-head h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;letter-spacing:-.01em}
 .section-head p{color:var(--muted);margin-top:8px;max-width:640px}
 
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;margin-bottom:14px;
+  border-radius:10px;font-size:.88rem;font-weight:500;
+  color:var(--muted);transition:.2s;
+}
+.back-link:hover{color:var(--primary);background:rgba(6,182,212,.1)}
+
 .card{
   background:var(--card);border:1px solid var(--border);
   border-radius:var(--radius);padding:24px;
 }
 
+/* ====== TUTORIEL ====== */
 .step{position:relative;padding-left:52px}
 .step+.step{margin-top:16px}
 .step-num{
@@ -163,6 +202,7 @@ header{
 }
 .pwd-box code{word-break:break-all}
 
+/* ====== FORMS ====== */
 .field{margin-bottom:18px}
 .field label{
   display:block;font-size:.85rem;font-weight:600;
@@ -205,6 +245,7 @@ input[type=file].input{padding:10px;cursor:pointer}
 }
 .mini-copy:hover{background:rgba(6,182,212,.15);color:var(--primary)}
 
+/* ====== RESULT ====== */
 .result{margin-top:16px}
 .result ul{list-style:none;padding:0}
 .result li{
@@ -220,6 +261,43 @@ input[type=file].input{padding:10px;cursor:pointer}
 .result .error-msg{color:var(--error);padding:12px 0}
 .result .success-msg{color:var(--success);padding:8px 0;font-weight:600}
 
+/* ====== PENDING / RESULT CARDS ====== */
+.pending-card, .result-card{
+  text-align:center;padding:40px 26px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+.pending-spinner{
+  width:52px;height:52px;margin:0 auto 18px;
+  border:3px solid rgba(6,182,212,.2);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pending-card h3{font-size:1.2rem;margin-bottom:10px}
+.pending-card p{color:var(--muted);font-size:.93rem;margin-bottom:8px}
+.pending-detail{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:9px 16px;background:#05080f;
+  border:1px solid var(--border);border-radius:10px;
+  font-size:.85rem;margin:12px 0;
+}
+.pending-detail code{color:var(--primary);font-weight:600}
+.pending-hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+.pending-actions{
+  display:flex;gap:10px;justify-content:center;
+  flex-wrap:wrap;margin-top:20px;
+}
+.result-icon{font-size:3.5rem;line-height:1;margin-bottom:14px}
+.result-card h3{font-size:1.4rem;margin-bottom:10px}
+.result-card p{color:var(--muted);margin-bottom:8px}
+.result-card.approved{border-color:rgba(16,185,129,.45)}
+.result-card.approved h3{color:var(--success)}
+.result-card.refused{border-color:rgba(239,68,68,.45)}
+.result-card.refused h3{color:var(--error)}
+
+/* ====== HELP ====== */
 .help-card{
   display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   justify-content:space-between;
@@ -248,13 +326,18 @@ footer a{font-weight:600}
   .nav{padding:12px 16px}
   .nav-links a{padding:6px 10px;font-size:.82rem}
   .logo{font-size:1rem}
-  .hero{padding:50px 0 30px}
+  .hero{padding:40px 0 20px}
   .section{padding:30px 0}
   .card{padding:18px}
   .step{padding-left:44px}
   .step-num{width:30px;height:30px;font-size:.85rem}
   .code-block{padding:14px 14px;font-size:.78rem}
   .code-block .copy-btn{top:8px;right:8px;padding:5px 10px;font-size:.68rem}
+  .quick-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .quick-card{padding:18px 12px}
+  .quick-icon{font-size:2rem}
+  .quick-card h3{font-size:.9rem}
+  .quick-card p{font-size:.75rem}
 }
 </style>
 </head>
@@ -262,217 +345,337 @@ footer a{font-weight:600}
 
 <header>
   <nav class="nav">
-    <div class="logo"><span class="logo-dot"></span>JK BOT</div>
+    <a href="#/" class="logo"><span class="logo-dot"></span>JK BOT</a>
     <div class="nav-links">
-      <a href="#tutoriel">Tutoriel</a>
-      <a href="#abonnement">Abonnement</a>
-      <a href="#date">Date</a>
-      <a href="#aide">Aide</a>
+      <a href="#/tutoriel" data-nav="tutoriel">Tutoriel</a>
+      <a href="#/abonnement" data-nav="abonnement">Abonnement</a>
+      <a href="#/date" data-nav="date">Date</a>
+      <a href="#/aide" data-nav="aide">Aide</a>
     </div>
   </nav>
 </header>
 
-<section class="hero container">
-  <div class="hero-badge">
-    <span class="dot"></span> Bot Telegram · Minage crypto
-  </div>
-  <h1>Minage <span>crypto</span> mora<br>amin'ny finday</h1>
-  <p>
-    Tutoriel feno, abonnement haingana, ary fanaraha-maso ny daty sisa —
-    amin'ny interface mazava sy tsotra.
-  </p>
-  <div class="hero-cta">
-    <a href="#tutoriel" class="btn btn-primary">📚 Hanomboka</a>
-    <a href="#abonnement" class="btn btn-secondary">💳 Abonnement</a>
-  </div>
-</section>
+<main>
 
-<div class="container annonce-wrap" id="annonceWrap">
-  <div class="annonce-banner">
-    <div class="annonce-icon">📢</div>
-    <div class="annonce-content">
-      <h3>Annonce</h3>
-      <p id="annonceText">Chargement...</p>
+  <!-- ===== PAGE : ACCUEIL ===== -->
+  <section class="page" data-page="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-badge">
+          <span class="dot"></span> Bot Telegram · Minage crypto
+        </div>
+        <h1>Minage <span>crypto</span> mora<br>amin'ny finday</h1>
+        <p>
+          Tutoriel feno, abonnement haingana, ary fanaraha-maso ny daty sisa —
+          amin'ny interface mazava sy tsotra.
+        </p>
+      </div>
+
+      <div class="annonce-wrap" id="annonceWrap">
+        <div class="annonce-banner">
+          <div class="annonce-icon">📢</div>
+          <div class="annonce-content">
+            <h3>Annonce</h3>
+            <p id="annonceText">Chargement...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <a href="#/tutoriel" class="quick-card">
+          <span class="quick-icon">📚</span>
+          <h3>Tutoriel</h3>
+          <p>Guide d'installation</p>
+        </a>
+        <a href="#/abonnement" class="quick-card">
+          <span class="quick-icon">💳</span>
+          <h3>Abonnement</h3>
+          <p>Paiement et activation</p>
+        </a>
+        <a href="#/date" class="quick-card">
+          <span class="quick-icon">📅</span>
+          <h3>Date restant</h3>
+          <p>Vérifier votre temps</p>
+        </a>
+        <a href="#/aide" class="quick-card">
+          <span class="quick-icon">🆘</span>
+          <h3>Aide</h3>
+          <p>Contacter l'admin</p>
+        </a>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<section class="section container" id="tutoriel">
-  <div class="section-head">
-    <div class="eyebrow">Guide</div>
-    <h2>📚 Tutoriel d'installation</h2>
-    <p>Siga dingana fotsiny — afaka manomboka ianao ao anatin'ny 5 minitra.</p>
-  </div>
+  <!-- ===== PAGE : TUTORIEL ===== -->
+  <section class="page" data-page="tutoriel">
+    <div class="container section">
+      <div class="section-head">
+        <a href="#/" class="back-link">← Retour</a>
+        <div class="eyebrow">Guide</div>
+        <h2>📚 Tutoriel d'installation</h2>
+        <p>Siga dingana fotsiny — afaka manomboka ianao ao anatin'ny 5 minitra.</p>
+      </div>
 
-  <div class="card">
-    <div class="step">
-      <div class="step-num">1</div>
-      <h3>📥 Installer Termux</h3>
-      <p>Alaovy ary apetraho ao amin'ny finday ilay APK:</p>
-      <a href="https://github.com/Lariot08/SMM/releases/download/v118.0/Termux_0.118.0.apk"
-         target="_blank" rel="noopener" class="btn btn-primary">
-         ⬇️ Télécharger Termux APK
-      </a>
-    </div>
+      <div class="card">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>📥 Installer Termux</h3>
+          <p>Alaovy ary apetraho ao amin'ny finday ilay APK:</p>
+          <a href="https://github.com/Lariot08/SMM/releases/download/v118.0/Termux_0.118.0.apk"
+             target="_blank" rel="noopener" class="btn btn-primary">
+             ⬇️ Télécharger Termux APK
+          </a>
+        </div>
 
-    <div class="step">
-      <div class="step-num">2</div>
-      <h3>🛠️ Commande d'installation</h3>
-      <p>Sokafy ny Termux, dia adikao ity command ity:</p>
-      <div class="code-block">
-        <button class="copy-btn" data-copy="cmd-install">📋 Copier</button>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>🛠️ Commande d'installation</h3>
+          <p>Sokafy ny Termux, dia adikao ity command ity:</p>
+          <div class="code-block">
+            <button class="copy-btn" data-copy="cmd-install">📋 Copier</button>
 <pre id="cmd-install">pkg update -y &amp;&amp; pkg upgrade -y &amp;&amp; pkg install python -y &amp;&amp; pkg install git -y
 git clone https://github.com/Lariot08/INSTALL
 cd INSTALL
 python pkg.py</pre>
-      </div>
-    </div>
+          </div>
+        </div>
 
-    <div class="step">
-      <div class="step-num">3</div>
-      <h3>🔑 Mot de passe</h3>
-      <p>Rehefa mangataka mot de passe izy, ampidiro ity:</p>
-      <div class="pwd-box">
-        <code>Bd6-9pp0000gyzIEOS</code>
-        <button class="mini-copy" data-copy="pwd-val">📋</button>
-        <input type="hidden" id="pwd-val" value="Bd6-9pp0000gyzIEOS">
-      </div>
-    </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>🔑 Mot de passe</h3>
+          <p>Rehefa mangataka mot de passe izy, ampidiro ity:</p>
+          <div class="pwd-box">
+            <code>Bd6-9pp0000gyzIEOS</code>
+            <button class="mini-copy" data-copy="pwd-val">📋</button>
+            <input type="hidden" id="pwd-val" value="Bd6-9pp0000gyzIEOS">
+          </div>
+        </div>
 
-    <div class="step">
-      <div class="step-num">4</div>
-      <h3>▶️ Commande après installation</h3>
-      <p>Rehefa vita ny installation, dia adikao ity command ity:</p>
-      <div class="code-block">
-        <button class="copy-btn" data-copy="cmd-run">📋 Copier</button>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>▶️ Commande après installation</h3>
+          <p>Rehefa vita ny installation, dia adikao ity command ity:</p>
+          <div class="code-block">
+            <button class="copy-btn" data-copy="cmd-run">📋 Copier</button>
 <pre id="cmd-run">cd
 git clone https://github.com/Lariot08/Crypto
 cd Crypto
 python crypto.py</pre>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section container" id="abonnement">
-  <div class="section-head">
-    <div class="eyebrow">Paiement</div>
-    <h2>💳 Abonnement</h2>
-    <p>Lahatsoratra ao amin'ny admin ny preuve-nao — ho voamarina avy hatrany ao amin'ny Telegram.</p>
-  </div>
+  <!-- ===== PAGE : ABONNEMENT (FORM) ===== -->
+  <section class="page" data-page="abonnement">
+    <div class="container section">
+      <div class="section-head">
+        <a href="#/" class="back-link">← Retour</a>
+        <div class="eyebrow">Paiement</div>
+        <h2>💳 Abonnement</h2>
+        <p>Lahatsoratra ao amin'ny admin ny preuve-nao — ho voamarina avy hatrany ao amin'ny Telegram.</p>
+      </div>
 
-  <div class="card">
-    <div class="pay-info">
-      <h4>💳 Tarif</h4>
-      <div class="pay-line">
-        <span class="name">Taux</span>
-        <span class="num">7000 Ar / semaine · 1.6 $ / semaine</span>
+      <div class="card">
+        <div class="pay-info">
+          <h4>💳 Tarif</h4>
+          <div class="pay-line">
+            <span class="name">Taux</span>
+            <span class="num">7000 Ar / semaine · 1.6 $ / semaine</span>
+          </div>
+          <div class="pay-line">
+            <span class="name">📱 Numéro 1 — Todisoa Lariot</span>
+            <span class="num">
+              <code>0385983909</code>
+              <button class="mini-copy" data-copy="p1">📋</button>
+            </span>
+          </div>
+          <div class="pay-line">
+            <span class="name">📱 Numéro 2 — Faranirina</span>
+            <span class="num">
+              <code>0333233111</code>
+              <button class="mini-copy" data-copy="p2">📋</button>
+            </span>
+          </div>
+          <div class="pay-line">
+            <span class="name">💳 FaucetPay</span>
+            <span class="num">
+              <code>lariotantsa@gmail.com</code>
+              <button class="mini-copy" data-copy="p3">📋</button>
+            </span>
+          </div>
+          <input type="hidden" id="p1" value="0385983909">
+          <input type="hidden" id="p2" value="0333233111">
+          <input type="hidden" id="p3" value="lariotantsa@gmail.com">
+        </div>
+
+        <form id="abonnementForm" onsubmit="return submitAbonnement(event)">
+          <div class="field">
+            <label for="uid">🪪 ID unique <span class="hint">— omen'ny admin</span></label>
+            <input class="input" type="text" id="uid" required
+                   placeholder="Ex: joker15" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="uke">🔑 Clé unique <span class="hint">— omen'ny admin</span></label>
+            <input class="input" type="text" id="uke" required
+                   placeholder="Ex: ABC-123-XYZ" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="ptype">📎 Preuve de paiement</label>
+            <select class="input" id="ptype" onchange="toggleProof()">
+              <option value="text">🆔 ID de transaction / Message</option>
+              <option value="screenshot">📸 Capture d'écran</option>
+            </select>
+          </div>
+
+          <div class="field" id="proofText">
+            <label for="ptext">🆔 ID de transaction ou message</label>
+            <textarea class="input" id="ptext"
+                      placeholder="Ex: MP2401151234 ou le message de paiement..."></textarea>
+          </div>
+
+          <div class="field" id="proofFile" style="display:none">
+            <label for="pfile">📸 Capture d'écran (image — max ~1 Mo, compressée automatiquement)</label>
+            <input class="input" type="file" id="pfile" accept="image/*">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            📤 Envoyer la demande
+          </button>
+          <p style="font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center">
+            Votre demande arrivera immédiatement sur le Telegram de l'admin.
+          </p>
+        </form>
       </div>
-      <div class="pay-line">
-        <span class="name">📱 Numéro 1 — Todisoa Lariot</span>
-        <span class="num">
-          <code>0385983909</code>
-          <button class="mini-copy" data-copy="p1">📋</button>
-        </span>
-      </div>
-      <div class="pay-line">
-        <span class="name">📱 Numéro 2 — Faranirina</span>
-        <span class="num">
-          <code>0333233111</code>
-          <button class="mini-copy" data-copy="p2">📋</button>
-        </span>
-      </div>
-      <div class="pay-line">
-        <span class="name">💳 FaucetPay</span>
-        <span class="num">
-          <code>lariotantsa@gmail.com</code>
-          <button class="mini-copy" data-copy="p3">📋</button>
-        </span>
-      </div>
-      <input type="hidden" id="p1" value="0385983909">
-      <input type="hidden" id="p2" value="0333233111">
-      <input type="hidden" id="p3" value="lariotantsa@gmail.com">
     </div>
+  </section>
 
-    <form id="abonnementForm" onsubmit="return submitAbonnement(event)">
-      <div class="field">
-        <label for="uid">🪪 ID unique <span class="hint">— omen'ny admin</span></label>
-        <input class="input" type="text" id="uid" required
-               placeholder="Ex: joker15" autocomplete="off">
+  <!-- ===== PAGE : PENDING ===== -->
+  <section class="page" data-page="pending">
+    <div class="container section">
+      <div class="section-head">
+        <a href="#/abonnement" class="back-link">← Retour au formulaire</a>
+        <div class="eyebrow">En attente</div>
+        <h2>⏳ Traitement en cours</h2>
       </div>
 
-      <div class="field">
-        <label for="uke">🔑 Clé unique <span class="hint">— omen'ny admin</span></label>
-        <input class="input" type="text" id="uke" required
-               placeholder="Ex: ABC-123-XYZ" autocomplete="off">
+      <div class="pending-card">
+        <div class="pending-spinner"></div>
+        <h3>En attente de validation</h3>
+        <p>Votre demande a été envoyée à l'admin.</p>
+        <p>Vous serez notifié automatiquement dès qu'il aura traité votre paiement.</p>
+        <div class="pending-detail">
+          <span>ID demande :</span>
+          <code id="pendReqId">—</code>
+        </div>
+        <p class="pending-hint">🔄 Vérification automatique toutes les 3 secondes...</p>
+        <div class="pending-actions">
+          <button class="btn btn-secondary" onclick="cancelPending()">
+            🔄 Annuler et recommencer
+          </button>
+        </div>
       </div>
-
-      <div class="field">
-        <label for="ptype">📎 Preuve de paiement</label>
-        <select class="input" id="ptype" onchange="toggleProof()">
-          <option value="text">🆔 ID de transaction / Message</option>
-          <option value="screenshot">📸 Capture d'écran</option>
-        </select>
-      </div>
-
-      <div class="field" id="proofText">
-        <label for="ptext">🆔 ID de transaction ou message</label>
-        <textarea class="input" id="ptext"
-                  placeholder="Ex: MP2401151234 ou le message de paiement..."></textarea>
-      </div>
-
-      <div class="field" id="proofFile" style="display:none">
-        <label for="pfile">📸 Capture d'écran (image — max ~1 Mo, compressée automatiquement)</label>
-        <input class="input" type="file" id="pfile" accept="image/*">
-      </div>
-
-      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
-        📤 Envoyer la demande
-      </button>
-      <p style="font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center">
-        Votre demande arrivera immédiatement sur le Telegram de l'admin.
-      </p>
-    </form>
-  </div>
-</section>
-
-<section class="section container" id="date">
-  <div class="section-head">
-    <div class="eyebrow">Suivi</div>
-    <h2>📅 Date restant</h2>
-    <p>Entrez votre ID unique pour voir le temps restant.</p>
-  </div>
-
-  <div class="card">
-    <div class="field">
-      <label for="dateId">🪪 ID unique</label>
-      <input class="input" type="text" id="dateId"
-             placeholder="Ex: 51671" autocomplete="off">
     </div>
-    <button class="btn btn-primary" onclick="checkDate()" style="width:100%;justify-content:center">
-      🔍 Vérifier
-    </button>
-    <div class="result" id="dateResult"></div>
-  </div>
-</section>
+  </section>
 
-<section class="section container" id="aide">
-  <div class="section-head">
-    <div class="eyebrow">Support</div>
-    <h2>🆘 Aide</h2>
-    <p>Besoin d'aide ? Contactez l'admin directement.</p>
-  </div>
+  <!-- ===== PAGE : APPROVED ===== -->
+  <section class="page" data-page="approved">
+    <div class="container section">
+      <div class="section-head">
+        <div class="eyebrow">Activé</div>
+        <h2>✅ Abonnement activé</h2>
+      </div>
 
-  <div class="card help-card">
-    <div class="info">
-      <h3>💬 Admin Telegram</h3>
-      <p>Réponse rapide pour toute question.</p>
+      <div class="result-card approved">
+        <div class="result-icon">✅</div>
+        <h3>Abonnement activé !</h3>
+        <p>Votre paiement a été validé par l'admin.</p>
+        <p>Vous pouvez maintenant utiliser le bot avec votre clé unique.</p>
+        <div class="pending-actions">
+          <button class="btn btn-secondary" onclick="resetPending()">
+            💳 Faire une nouvelle demande
+          </button>
+          <a href="#/" class="btn btn-primary">🏠 Accueil</a>
+        </div>
+      </div>
     </div>
-    <a href="https://t.me/lariotrandria" target="_blank" rel="noopener" class="btn btn-primary">
-      💬 Contacter l'admin
-    </a>
-  </div>
-</section>
+  </section>
+
+  <!-- ===== PAGE : REFUSED ===== -->
+  <section class="page" data-page="refused">
+    <div class="container section">
+      <div class="section-head">
+        <div class="eyebrow">Refusé</div>
+        <h2>❌ Paiement refusé</h2>
+      </div>
+
+      <div class="result-card refused">
+        <div class="result-icon">❌</div>
+        <h3>Paiement refusé</h3>
+        <p>Votre paiement n'a pas pu être validé.</p>
+        <p>Contactez l'admin pour plus d'informations.</p>
+        <div class="pending-actions">
+          <a href="https://t.me/lariotrandria" target="_blank" rel="noopener" class="btn btn-primary">
+            💬 Contacter l'admin
+          </a>
+          <button class="btn btn-secondary" onclick="resetPending()">
+            🔄 Recommencer
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE : DATE ===== -->
+  <section class="page" data-page="date">
+    <div class="container section">
+      <div class="section-head">
+        <a href="#/" class="back-link">← Retour</a>
+        <div class="eyebrow">Suivi</div>
+        <h2>📅 Date restant</h2>
+        <p>Entrez votre ID unique pour voir le temps restant.</p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="dateId">🪪 ID unique</label>
+          <input class="input" type="text" id="dateId"
+                 placeholder="Ex: 51671" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" onclick="checkDate()" style="width:100%;justify-content:center">
+          🔍 Vérifier
+        </button>
+        <div class="result" id="dateResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE : AIDE ===== -->
+  <section class="page" data-page="aide">
+    <div class="container section">
+      <div class="section-head">
+        <a href="#/" class="back-link">← Retour</a>
+        <div class="eyebrow">Support</div>
+        <h2>🆘 Aide</h2>
+        <p>Besoin d'aide ? Contactez l'admin directement.</p>
+      </div>
+
+      <div class="card help-card">
+        <div class="info">
+          <h3>💬 Admin Telegram</h3>
+          <p>Réponse rapide pour toute question.</p>
+        </div>
+        <a href="https://t.me/lariotrandria" target="_blank" rel="noopener" class="btn btn-primary">
+          💬 Contacter l'admin
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
   <p>© 2025 <strong>JK BOT</strong> — Propulsé par GitHub Pages</p>
@@ -488,10 +691,18 @@ python crypto.py</pre>
    ✅ URL CLOUDFLARE EFA VOARINDRA
    ===================================================== */
 const WORKER_URL = 'https://lariot-smm.lariotantsa.workers.dev';
-
 const AFREE_URL = 'https://raw.githubusercontent.com/Antsarivony/Approval/main/afree.json';
 
+const PENDING_KEY = 'jkbot_pending_request';
+const RESULT_KEY = 'jkbot_result';
+const POLL_INTERVAL = 3000;
+const POLL_MAX_COUNT = 400;
+
 let toastTimer;
+let pollTimer = null;
+let pollCount = 0;
+
+/* ========== TOAST ========== */
 function showToast(msg, type = '') {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -500,70 +711,98 @@ function showToast(msg, type = '') {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-document.querySelectorAll('.copy-btn, .mini-copy').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const targetId = btn.dataset.copy;
-    const el = document.getElementById(targetId);
-    if (!el) return;
-    const text = el.value !== undefined ? el.value : el.textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      const orig = btn.textContent;
-      btn.textContent = '✅';
-      showToast('Copié !', 'success');
-      setTimeout(() => btn.textContent = orig, 1400);
-    } catch {
-      showToast('Copie impossible', 'error');
-    }
-  });
+/* ========== COPY ========== */
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy-btn, .mini-copy');
+  if (!btn) return;
+  const targetId = btn.dataset.copy;
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const text = el.value !== undefined ? el.value : el.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = '✅';
+    showToast('Copié !', 'success');
+    setTimeout(() => btn.textContent = orig, 1400);
+  } catch {
+    showToast('Copie impossible', 'error');
+  }
 });
 
+/* ========== TOGGLE PROOF ========== */
 function toggleProof() {
   const type = document.getElementById('ptype').value;
   document.getElementById('proofText').style.display = type === 'text' ? '' : 'none';
   document.getElementById('proofFile').style.display = type === 'screenshot' ? '' : 'none';
 }
 
+/* ========== ESCAPE ========== */
 function esc(s) {
   const d = document.createElement('div');
   d.textContent = s == null ? '' : String(s);
   return d.innerHTML;
 }
 
+/* ========== PARSE AFREE ========== */
 function parseAfree(data) {
-  let users = {};
-  let annonce = '';
+  let users = {}, annonce = '';
   if (!Array.isArray(data)) return { users, annonce };
   for (const item of data) {
     if (!item || typeof item !== 'object') continue;
-    if ('annonce' in item) {
-      annonce = item.annonce || '';
-    } else {
-      for (const [username, keys] of Object.entries(item)) {
-        users[username] = keys;
-      }
-    }
+    if ('annonce' in item) annonce = item.annonce || '';
+    else for (const [username, keys] of Object.entries(item)) users[username] = keys;
   }
   return { users, annonce };
 }
 
+async function fetchAfree() {
+  const res = await fetch(`${AFREE_URL}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+/* ========== PARSE DATE ROBUSTE ========== */
+function parseExpiryDate(str) {
+  if (str === null || str === undefined || str === '') return null;
+  const s = String(str).trim();
+  if (!s) return null;
+
+  let d = new Date(s);
+  if (!isNaN(d.getTime())) return d;
+
+  let s2 = s.replace(' ', 'T');
+  if (!/[Zz]|[+-]\d{2}:?\d{2}$/.test(s2)) s2 += 'Z';
+  d = new Date(s2);
+  if (!isNaN(d.getTime())) return d;
+
+  s2 = s2.replace(/(\.\d{3})\d+/, '$1');
+  d = new Date(s2);
+  if (!isNaN(d.getTime())) return d;
+
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) {
+    d = new Date(`${m[1]}-${m[2]}-${m[3]}T23:59:59Z`);
+    if (!isNaN(d.getTime())) return d;
+  }
+  return null;
+}
+
+/* ========== ANNONCE ========== */
 async function loadAnnonce() {
   const wrap = document.getElementById('annonceWrap');
   const text = document.getElementById('annonceText');
   try {
-    const res = await fetch(AFREE_URL, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
+    const data = await fetchAfree();
     const { annonce } = parseAfree(data);
     if (annonce && annonce.trim()) {
       text.textContent = annonce.trim();
       wrap.style.display = 'block';
     }
-  } catch (e) {
-    console.warn('Annonce fetch failed:', e);
-  }
+  } catch (e) { console.warn('Annonce fetch failed:', e); }
 }
 
+/* ========== CHECK DATE ========== */
 async function checkDate() {
   const username = document.getElementById('dateId').value.trim();
   const out = document.getElementById('dateResult');
@@ -572,61 +811,45 @@ async function checkDate() {
     out.innerHTML = '<p class="error-msg">⚠️ Veuillez entrer votre ID unique.</p>';
     return;
   }
-
   out.innerHTML = '<p class="loading">⏳ Chargement...</p>';
 
   try {
-    const res = await fetch(AFREE_URL, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
+    const data = await fetchAfree();
     const { users } = parseAfree(data);
 
     if (!users[username]) {
       out.innerHTML = `<p class="error-msg">⚠️ ID introuvable : <strong>${esc(username)}</strong></p>`;
       return;
     }
-
-    const now = new Date();
     const items = Object.entries(users[username]);
     if (!items.length) {
       out.innerHTML = `<p class="error-msg">⚠️ Aucune clé pour <strong>${esc(username)}</strong>.</p>`;
       return;
     }
 
+    const now = new Date();
     let html = `<p class="success-msg">📅 Date restant pour ${esc(username)}</p><ul>`;
     for (const [key, info] of items) {
-      let status = '❓';
-      let remaining = 'Inconnu';
-      let cls = '';
+      let status = '❓', remaining = 'Inconnu', cls = '';
       if (!info || !info.date_expired) {
-        status = '🟢';
-        remaining = 'Infini';
-        cls = 'ok';
+        status = '🟢'; remaining = 'Infini'; cls = 'ok';
       } else {
-        const exp = new Date(info.date_expired);
-        if (isNaN(exp)) {
-          status = '⚠️';
-          remaining = 'Date invalide';
-          cls = 'ko';
+        const exp = parseExpiryDate(info.date_expired);
+        if (!exp) {
+          status = '⚠️'; remaining = 'Date invalide'; cls = 'ko';
         } else {
           const diff = exp - now;
           if (diff > 0) {
             const days = Math.floor(diff / 86400000);
             const hours = Math.floor((diff % 86400000) / 3600000);
-            status = '🟢';
-            remaining = `${days}j ${hours}h`;
-            cls = 'ok';
+            const mins = Math.floor((diff % 3600000) / 60000);
+            status = '🟢'; remaining = `${days}j ${hours}h ${mins}min`; cls = 'ok';
           } else {
-            status = '🔴';
-            remaining = 'Expiré';
-            cls = 'ko';
+            status = '🔴'; remaining = 'Expiré'; cls = 'ko';
           }
         }
       }
-      html += `<li>
-        <span>${status} <code>${esc(key)}</code></span>
-        <span class="${cls}">${remaining}</span>
-      </li>`;
+      html += `<li><span>${status} <code>${esc(key)}</code></span><span class="${cls}">${remaining}</span></li>`;
     }
     html += '</ul>';
     out.innerHTML = html;
@@ -636,6 +859,7 @@ async function checkDate() {
   }
 }
 
+/* ========== COMPRESS IMAGE ========== */
 async function compressImg(file) {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -665,6 +889,178 @@ async function compressImg(file) {
   });
 }
 
+/* ========== STORAGE ========== */
+function savePending(requestId, uid, uke) {
+  localStorage.setItem(PENDING_KEY, JSON.stringify({ requestId, uid, uke, ts: Date.now() }));
+}
+function loadPending() {
+  try {
+    const raw = localStorage.getItem(PENDING_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data.requestId) return null;
+    if (Date.now() - data.ts > 24 * 3600 * 1000) {
+      localStorage.removeItem(PENDING_KEY);
+      return null;
+    }
+    return data;
+  } catch { return null; }
+}
+function clearPending() {
+  localStorage.removeItem(PENDING_KEY);
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  pollCount = 0;
+}
+function saveResult(status) {
+  localStorage.setItem(RESULT_KEY, JSON.stringify({ status, ts: Date.now() }));
+}
+function loadResult() {
+  try {
+    const raw = localStorage.getItem(RESULT_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (Date.now() - data.ts > 3600 * 1000) {
+      localStorage.removeItem(RESULT_KEY);
+      return null;
+    }
+    return data;
+  } catch { return null; }
+}
+function clearResult() {
+  localStorage.removeItem(RESULT_KEY);
+}
+
+/* ========== ROUTER ========== */
+function renderPage(pageName) {
+  document.querySelectorAll('.page').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === pageName);
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const navKey = a.dataset.nav;
+    let active = false;
+    if (navKey === pageName) active = true;
+    if (navKey === 'abonnement' &&
+        (pageName === 'pending' || pageName === 'approved' || pageName === 'refused' ||
+         pageName === 'abonnement')) {
+      active = true;
+    }
+    a.classList.toggle('active', active);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function updatePendingView(pending) {
+  const el = document.getElementById('pendReqId');
+  if (el) el.textContent = pending.requestId || '—';
+}
+
+function route() {
+  const hash = location.hash.replace(/^#\/?/, '');
+
+  if (!hash) { renderPage('home'); return; }
+  if (hash === 'tutoriel') { renderPage('tutoriel'); return; }
+  if (hash === 'date') { renderPage('date'); return; }
+  if (hash === 'aide') { renderPage('aide'); return; }
+
+  if (hash === 'abonnement') {
+    const pending = loadPending();
+    if (pending) {
+      renderPage('pending');
+      updatePendingView(pending);
+      startPolling(pending.requestId);
+      return;
+    }
+    const result = loadResult();
+    if (result) {
+      renderPage(result.status === 'approved' ? 'approved' : 'refused');
+      return;
+    }
+    renderPage('abonnement');
+    return;
+  }
+
+  if (hash === 'abonnement/pending') {
+    const pending = loadPending();
+    if (pending) {
+      renderPage('pending');
+      updatePendingView(pending);
+      startPolling(pending.requestId);
+    } else {
+      location.hash = '#/abonnement';
+    }
+    return;
+  }
+
+  if (hash === 'abonnement/approved') { renderPage('approved'); return; }
+  if (hash === 'abonnement/refused') { renderPage('refused'); return; }
+
+  renderPage('home');
+}
+
+/* ========== POLLING ========== */
+async function pollStatus(requestId) {
+  try {
+    const res = await fetch(`${WORKER_URL}/api/status/${requestId}`, { cache: 'no-store' });
+    if (!res.ok) return 'pending';
+    const data = await res.json();
+    return data.status || 'pending';
+  } catch (e) { return 'pending'; }
+}
+
+async function startPolling(requestId) {
+  if (pollTimer) clearInterval(pollTimer);
+  pollCount = 0;
+
+  const check = async () => {
+    pollCount++;
+    if (pollCount > POLL_MAX_COUNT) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+      return;
+    }
+
+    const status = await pollStatus(requestId);
+
+    if (status === 'approved' || status === 'refused') {
+      clearPending();
+      saveResult(status);
+
+      const currentHash = location.hash.replace(/^#\/?/, '');
+      const isOnAbonnement = (currentHash === 'abonnement' || currentHash === 'abonnement/pending');
+
+      if (isOnAbonnement) {
+        location.hash = status === 'approved' ? '#/abonnement/approved' : '#/abonnement/refused';
+      } else {
+        showToast(
+          status === 'approved' ? '✅ Votre abonnement est activé !' : '❌ Votre paiement a été refusé',
+          status === 'approved' ? 'success' : 'error'
+        );
+      }
+    }
+  };
+
+  await check();
+  pollTimer = setInterval(check, POLL_INTERVAL);
+}
+
+function cancelPending() {
+  clearPending();
+  clearResult();
+  location.hash = '#/abonnement';
+}
+
+function resetPending() {
+  clearPending();
+  clearResult();
+  const f = document.getElementById('abonnementForm');
+  if (f) f.reset();
+  toggleProof();
+  location.hash = '#/abonnement';
+}
+
+/* ========== SUBMIT ========== */
 async function submitAbonnement(e) {
   e.preventDefault();
   const form = e.target;
@@ -680,31 +1076,15 @@ async function submitAbonnement(e) {
     const ptext = document.getElementById('ptext').value.trim();
     const pfile = document.getElementById('pfile').files[0];
 
-    if (!uid || !uke) {
-      showToast('ID et clé requis', 'error');
-      btn.disabled = false;
-      btn.textContent = orig;
-      return false;
-    }
+    if (!uid || !uke) { showToast('ID et clé requis', 'error'); return false; }
     if (ptype === 'text' && !ptext) {
-      showToast('Entrez l\'ID de transaction ou le message', 'error');
-      btn.disabled = false;
-      btn.textContent = orig;
-      return false;
+      showToast('Entrez l\'ID de transaction ou le message', 'error'); return false;
     }
     if (ptype === 'screenshot' && !pfile) {
-      showToast('Choisissez une capture d\'écran', 'error');
-      btn.disabled = false;
-      btn.textContent = orig;
-      return false;
+      showToast('Choisissez une capture d\'écran', 'error'); return false;
     }
 
-    const payload = {
-      unique_id: uid,
-      unique_key: uke,
-      proof_type: ptype,
-      proof_text: ptext,
-    };
+    const payload = { unique_id: uid, unique_key: uke, proof_type: ptype, proof_text: ptext };
     if (ptype === 'screenshot' && pfile) {
       payload.proof_image_base64 = await compressImg(pfile);
     }
@@ -714,13 +1094,14 @@ async function submitAbonnement(e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-
     const data = await res.json();
 
-    if (res.ok && data.ok) {
-      showToast('✅ Reçu ! L\'admin va vérifier sur Telegram.', 'success');
-      form.reset();
-      toggleProof();
+    if (res.ok && data.ok && data.request_id) {
+      clearResult();
+      savePending(data.request_id, uid, uke);
+      location.hash = '#/abonnement/pending';
+      startPolling(data.request_id);
+      showToast('📤 Demande envoyée !', 'success');
     } else {
       showToast('⚠️ ' + (data.error || 'Une erreur est survenue'), 'error');
     }
@@ -734,7 +1115,18 @@ async function submitAbonnement(e) {
   return false;
 }
 
-loadAnnonce();
+/* ========== INIT ========== */
+function init() {
+  loadAnnonce();
+  route();
+  const pending = loadPending();
+  if (pending && !pollTimer) {
+    startPolling(pending.requestId);
+  }
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('load', init);
 </script>
 </body>
 </html>
