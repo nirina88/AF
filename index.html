@@ -21,6 +21,7 @@ body{
   font-family:'Inter',-apple-system,sans-serif;background:var(--bg);
   color:var(--text);line-height:1.65;min-height:100vh;overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -33,7 +34,7 @@ a{color:var(--primary);text-decoration:none}
 code,pre{font-family:'JetBrains Mono',monospace}
 
 header{
-  position:sticky;top:0;z-index:50;
+  position:sticky;top:0;z-index:50;flex-shrink:0;
   background:rgba(10,14,26,.75);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
 }
@@ -60,11 +61,21 @@ header{
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .nav-links a.active{color:var(--primary);background:rgba(6,182,212,.12)}
 
-.container{max-width:1100px;margin:0 auto;padding:0 20px}
+main{flex:1;display:flex;flex-direction:column}
+
+.container{max-width:1100px;margin:0 auto;padding:0 20px;width:100%}
 
 /* ====== PAGES ====== */
-.page{display:none;padding-bottom:40px}
+.page{display:none}
 .page.active{display:block}
+.page[data-page="home"].active{padding-bottom:40px}
+.page:not([data-page="home"]).active{
+  display:flex;flex-direction:column;flex:1;
+  padding:40px 0;
+}
+.page:not([data-page="home"]).active > .container{
+  margin-top:auto;margin-bottom:auto;
+}
 
 /* ====== HERO ====== */
 .hero{padding:60px 0 40px;text-align:center}
@@ -92,7 +103,7 @@ header{
 }
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-/* ====== QUICK GRID (accueil) ====== */
+/* ====== QUICK GRID ====== */
 .quick-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:14px;padding:20px 0 40px;
@@ -143,8 +154,7 @@ header{
 }
 .annonce-content p{color:var(--text);white-space:pre-wrap;word-break:break-word}
 
-/* ====== SECTION HEAD ====== */
-.section{padding:40px 0}
+/* ====== SECTION ====== */
 .section-head{margin-bottom:26px}
 .section-head .eyebrow{
   font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;
@@ -306,6 +316,7 @@ input[type=file].input{padding:10px;cursor:pointer}
 .help-card .info p{color:var(--muted);font-size:.9rem}
 
 footer{
+  flex-shrink:0;
   padding:40px 0 60px;text-align:center;color:var(--muted);
   font-size:.85rem;border-top:1px solid var(--border);margin-top:40px;
 }
@@ -327,7 +338,7 @@ footer a{font-weight:600}
   .nav-links a{padding:6px 10px;font-size:.82rem}
   .logo{font-size:1rem}
   .hero{padding:40px 0 20px}
-  .section{padding:30px 0}
+  .page:not([data-page="home"]).active{padding:24px 0}
   .card{padding:18px}
   .step{padding-left:44px}
   .step-num{width:30px;height:30px;font-size:.85rem}
@@ -357,7 +368,7 @@ footer a{font-weight:600}
 
 <main>
 
-  <!-- ===== PAGE : ACCUEIL ===== -->
+  <!-- HOME -->
   <section class="page" data-page="home">
     <div class="container">
       <div class="hero">
@@ -406,9 +417,9 @@ footer a{font-weight:600}
     </div>
   </section>
 
-  <!-- ===== PAGE : TUTORIEL ===== -->
+  <!-- TUTORIEL -->
   <section class="page" data-page="tutoriel">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <a href="#/" class="back-link">← Retour</a>
         <div class="eyebrow">Guide</div>
@@ -467,9 +478,9 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ===== PAGE : ABONNEMENT (FORM) ===== -->
+  <!-- ABONNEMENT -->
   <section class="page" data-page="abonnement">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <a href="#/" class="back-link">← Retour</a>
         <div class="eyebrow">Paiement</div>
@@ -553,9 +564,9 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ===== PAGE : PENDING ===== -->
+  <!-- PENDING -->
   <section class="page" data-page="pending">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <a href="#/abonnement" class="back-link">← Retour au formulaire</a>
         <div class="eyebrow">En attente</div>
@@ -581,9 +592,9 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ===== PAGE : APPROVED ===== -->
+  <!-- APPROVED -->
   <section class="page" data-page="approved">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <div class="eyebrow">Activé</div>
         <h2>✅ Abonnement activé</h2>
@@ -604,9 +615,9 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ===== PAGE : REFUSED ===== -->
+  <!-- REFUSED -->
   <section class="page" data-page="refused">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <div class="eyebrow">Refusé</div>
         <h2>❌ Paiement refusé</h2>
@@ -629,9 +640,9 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ===== PAGE : DATE ===== -->
+  <!-- DATE -->
   <section class="page" data-page="date">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <a href="#/" class="back-link">← Retour</a>
         <div class="eyebrow">Suivi</div>
@@ -653,9 +664,9 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ===== PAGE : AIDE ===== -->
+  <!-- AIDE -->
   <section class="page" data-page="aide">
-    <div class="container section">
+    <div class="container">
       <div class="section-head">
         <a href="#/" class="back-link">← Retour</a>
         <div class="eyebrow">Support</div>
@@ -762,24 +773,28 @@ async function fetchAfree() {
   return await res.json();
 }
 
-/* ========== PARSE DATE ROBUSTE ========== */
+/* ========== PARSE DATE ROBUSTE (Python + ISO + microsecondes) ========== */
 function parseExpiryDate(str) {
   if (str === null || str === undefined || str === '') return null;
   const s = String(str).trim();
   if (!s) return null;
 
+  // 1) Direct
   let d = new Date(s);
   if (!isNaN(d.getTime())) return d;
 
+  // 2) Python "YYYY-MM-DD HH:MM:SS.ffffff" → "YYYY-MM-DDTHH:MM:SS.ffffffZ"
   let s2 = s.replace(' ', 'T');
   if (!/[Zz]|[+-]\d{2}:?\d{2}$/.test(s2)) s2 += 'Z';
   d = new Date(s2);
   if (!isNaN(d.getTime())) return d;
 
+  // 3) Truncate microseconds to 3 digits
   s2 = s2.replace(/(\.\d{3})\d+/, '$1');
   d = new Date(s2);
   if (!isNaN(d.getTime())) return d;
 
+  // 4) Date only
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (m) {
     d = new Date(`${m[1]}-${m[2]}-${m[3]}T23:59:59Z`);
@@ -941,8 +956,8 @@ function renderPage(pageName) {
     let active = false;
     if (navKey === pageName) active = true;
     if (navKey === 'abonnement' &&
-        (pageName === 'pending' || pageName === 'approved' || pageName === 'refused' ||
-         pageName === 'abonnement')) {
+        (pageName === 'pending' || pageName === 'approved' ||
+         pageName === 'refused' || pageName === 'abonnement')) {
       active = true;
     }
     a.classList.toggle('active', active);
@@ -967,14 +982,7 @@ function route() {
   if (hash === 'abonnement') {
     const pending = loadPending();
     if (pending) {
-      renderPage('pending');
-      updatePendingView(pending);
-      startPolling(pending.requestId);
-      return;
-    }
-    const result = loadResult();
-    if (result) {
-      renderPage(result.status === 'approved' ? 'approved' : 'refused');
+      location.hash = '#/abonnement/pending';
       return;
     }
     renderPage('abonnement');
@@ -987,9 +995,16 @@ function route() {
       renderPage('pending');
       updatePendingView(pending);
       startPolling(pending.requestId);
-    } else {
-      location.hash = '#/abonnement';
+      return;
     }
+    const result = loadResult();
+    if (result) {
+      location.hash = result.status === 'approved'
+        ? '#/abonnement/approved'
+        : '#/abonnement/refused';
+      return;
+    }
+    location.hash = '#/abonnement';
     return;
   }
 
@@ -1010,7 +1025,7 @@ async function pollStatus(requestId) {
 }
 
 async function startPolling(requestId) {
-  if (pollTimer) clearInterval(pollTimer);
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   pollCount = 0;
 
   const check = async () => {
@@ -1028,10 +1043,10 @@ async function startPolling(requestId) {
       saveResult(status);
 
       const currentHash = location.hash.replace(/^#\/?/, '');
-      const isOnAbonnement = (currentHash === 'abonnement' || currentHash === 'abonnement/pending');
-
-      if (isOnAbonnement) {
-        location.hash = status === 'approved' ? '#/abonnement/approved' : '#/abonnement/refused';
+      if (currentHash === 'abonnement/pending') {
+        location.hash = status === 'approved'
+          ? '#/abonnement/approved'
+          : '#/abonnement/refused';
       } else {
         showToast(
           status === 'approved' ? '✅ Votre abonnement est activé !' : '❌ Votre paiement a été refusé',
@@ -1076,12 +1091,17 @@ async function submitAbonnement(e) {
     const ptext = document.getElementById('ptext').value.trim();
     const pfile = document.getElementById('pfile').files[0];
 
-    if (!uid || !uke) { showToast('ID et clé requis', 'error'); return false; }
+    if (!uid || !uke) {
+      showToast('ID et clé requis', 'error');
+      return false;
+    }
     if (ptype === 'text' && !ptext) {
-      showToast('Entrez l\'ID de transaction ou le message', 'error'); return false;
+      showToast('Entrez l\'ID de transaction ou le message', 'error');
+      return false;
     }
     if (ptype === 'screenshot' && !pfile) {
-      showToast('Choisissez une capture d\'écran', 'error'); return false;
+      showToast('Choisissez une capture d\'écran', 'error');
+      return false;
     }
 
     const payload = { unique_id: uid, unique_key: uke, proof_type: ptype, proof_text: ptext };
@@ -1099,6 +1119,7 @@ async function submitAbonnement(e) {
     if (res.ok && data.ok && data.request_id) {
       clearResult();
       savePending(data.request_id, uid, uke);
+      updatePendingView({ requestId: data.request_id });
       location.hash = '#/abonnement/pending';
       startPolling(data.request_id);
       showToast('📤 Demande envoyée !', 'success');
@@ -1119,10 +1140,6 @@ async function submitAbonnement(e) {
 function init() {
   loadAnnonce();
   route();
-  const pending = loadPending();
-  if (pending && !pollTimer) {
-    startPolling(pending.requestId);
-  }
 }
 
 window.addEventListener('hashchange', route);
