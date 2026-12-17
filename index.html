@@ -20,8 +20,7 @@ html{scroll-behavior:smooth}
 body{
   font-family:'Inter',-apple-system,sans-serif;background:var(--bg);
   color:var(--text);line-height:1.65;min-height:100vh;overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -62,22 +61,18 @@ header{
 .nav-links a.active{color:var(--primary);background:rgba(6,182,212,.12)}
 
 main{flex:1;display:flex;flex-direction:column}
-
 .container{max-width:1100px;margin:0 auto;padding:0 20px;width:100%}
 
-/* ====== PAGES ====== */
 .page{display:none}
 .page.active{display:block}
 .page[data-page="home"].active{padding-bottom:40px}
 .page:not([data-page="home"]).active{
-  display:flex;flex-direction:column;flex:1;
-  padding:40px 0;
+  display:flex;flex-direction:column;flex:1;padding:40px 0;
 }
 .page:not([data-page="home"]).active > .container{
   margin-top:auto;margin-bottom:auto;
 }
 
-/* ====== HERO ====== */
 .hero{padding:60px 0 40px;text-align:center}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;
@@ -103,7 +98,6 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-/* ====== QUICK GRID ====== */
 .quick-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:14px;padding:20px 0 40px;
@@ -122,7 +116,6 @@ main{flex:1;display:flex;flex-direction:column}
 .quick-card h3{font-size:1.05rem;font-weight:700;margin-bottom:4px}
 .quick-card p{font-size:.85rem;color:var(--muted);margin:0}
 
-/* ====== BUTTONS ====== */
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;
@@ -140,7 +133,6 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .btn-secondary:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
 
-/* ====== ANNONCE ====== */
 .annonce-wrap{padding:0 0 30px;display:none}
 .annonce-banner{
   background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.04));
@@ -154,7 +146,6 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .annonce-content p{color:var(--text);white-space:pre-wrap;word-break:break-word}
 
-/* ====== SECTION ====== */
 .section-head{margin-bottom:26px}
 .section-head .eyebrow{
   font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;
@@ -176,7 +167,6 @@ main{flex:1;display:flex;flex-direction:column}
   border-radius:var(--radius);padding:24px;
 }
 
-/* ====== TUTORIEL ====== */
 .step{position:relative;padding-left:52px}
 .step+.step{margin-top:16px}
 .step-num{
@@ -212,7 +202,6 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .pwd-box code{word-break:break-all}
 
-/* ====== FORMS ====== */
 .field{margin-bottom:18px}
 .field label{
   display:block;font-size:.85rem;font-weight:600;
@@ -255,7 +244,6 @@ input[type=file].input{padding:10px;cursor:pointer}
 }
 .mini-copy:hover{background:rgba(6,182,212,.15);color:var(--primary)}
 
-/* ====== RESULT ====== */
 .result{margin-top:16px}
 .result ul{list-style:none;padding:0}
 .result li{
@@ -271,7 +259,6 @@ input[type=file].input{padding:10px;cursor:pointer}
 .result .error-msg{color:var(--error);padding:12px 0}
 .result .success-msg{color:var(--success);padding:8px 0;font-weight:600}
 
-/* ====== PENDING / RESULT CARDS ====== */
 .pending-card, .result-card{
   text-align:center;padding:40px 26px;
   background:var(--card);border:1px solid var(--border);
@@ -307,7 +294,6 @@ input[type=file].input{padding:10px;cursor:pointer}
 .result-card.refused{border-color:rgba(239,68,68,.45)}
 .result-card.refused h3{color:var(--error)}
 
-/* ====== HELP ====== */
 .help-card{
   display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   justify-content:space-between;
@@ -328,10 +314,20 @@ footer a{font-weight:600}
   padding:12px 20px;border-radius:12px;font-size:.88rem;font-weight:500;
   box-shadow:0 10px 40px rgba(0,0,0,.5);transition:.35s cubic-bezier(.2,.8,.2,1);
   z-index:100;max-width:90vw;
+  display:flex;align-items:center;gap:8px;
 }
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast.success{border-color:rgba(16,185,129,.4);color:var(--success)}
 .toast.error{border-color:rgba(239,68,68,.4);color:var(--error)}
+.toast .toast-btn{
+  background:transparent;border:none;color:var(--primary);
+  cursor:pointer;font-family:inherit;font-size:.85rem;
+  text-decoration:underline;font-weight:600;padding:0 4px;
+}
+.toast .toast-close{
+  background:transparent;border:none;color:var(--muted);
+  cursor:pointer;font-size:1.2rem;line-height:1;padding:0 4px;
+}
 
 @media (max-width:640px){
   .nav{padding:12px 16px}
@@ -361,6 +357,7 @@ footer a{font-weight:600}
       <a href="#/tutoriel" data-nav="tutoriel">Tutoriel</a>
       <a href="#/abonnement" data-nav="abonnement">Abonnement</a>
       <a href="#/date" data-nav="date">Date</a>
+      <a href="#/historique" data-nav="historique">Historique</a>
       <a href="#/aide" data-nav="aide">Aide</a>
     </div>
   </nav>
@@ -368,7 +365,6 @@ footer a{font-weight:600}
 
 <main>
 
-  <!-- HOME -->
   <section class="page" data-page="home">
     <div class="container">
       <div class="hero">
@@ -408,16 +404,15 @@ footer a{font-weight:600}
           <h3>Date restant</h3>
           <p>Vérifier votre temps</p>
         </a>
-        <a href="#/aide" class="quick-card">
-          <span class="quick-icon">🆘</span>
-          <h3>Aide</h3>
-          <p>Contacter l'admin</p>
+        <a href="#/historique" class="quick-card">
+          <span class="quick-icon">📜</span>
+          <h3>Historique</h3>
+          <p>Notifications passées</p>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- TUTORIEL -->
   <section class="page" data-page="tutoriel">
     <div class="container">
       <div class="section-head">
@@ -478,7 +473,6 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- ABONNEMENT -->
   <section class="page" data-page="abonnement">
     <div class="container">
       <div class="section-head">
@@ -549,7 +543,7 @@ python crypto.py</pre>
           </div>
 
           <div class="field" id="proofFile" style="display:none">
-            <label for="pfile">📸 Capture d'écran (image — max ~1 Mo, compressée automatiquement)</label>
+            <label for="pfile">📸 Capture d'écran (image — max ~1 Mo)</label>
             <input class="input" type="file" id="pfile" accept="image/*">
           </div>
 
@@ -564,7 +558,6 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- PENDING -->
   <section class="page" data-page="pending">
     <div class="container">
       <div class="section-head">
@@ -592,14 +585,12 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- APPROVED -->
   <section class="page" data-page="approved">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">Activé</div>
         <h2>✅ Abonnement activé</h2>
       </div>
-
       <div class="result-card approved">
         <div class="result-icon">✅</div>
         <h3>Abonnement activé !</h3>
@@ -615,14 +606,12 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- REFUSED -->
   <section class="page" data-page="refused">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">Refusé</div>
         <h2>❌ Paiement refusé</h2>
       </div>
-
       <div class="result-card refused">
         <div class="result-icon">❌</div>
         <h3>Paiement refusé</h3>
@@ -640,7 +629,6 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- DATE -->
   <section class="page" data-page="date">
     <div class="container">
       <div class="section-head">
@@ -649,7 +637,6 @@ python crypto.py</pre>
         <h2>📅 Date restant</h2>
         <p>Entrez votre ID unique pour voir le temps restant.</p>
       </div>
-
       <div class="card">
         <div class="field">
           <label for="dateId">🪪 ID unique</label>
@@ -664,7 +651,25 @@ python crypto.py</pre>
     </div>
   </section>
 
-  <!-- AIDE -->
+  <section class="page" data-page="historique">
+    <div class="container">
+      <div class="section-head">
+        <a href="#/" class="back-link">← Retour</a>
+        <div class="eyebrow">Historique</div>
+        <h2>📜 Notifications</h2>
+        <p>Retrouvez toutes vos demandes et leurs résultats.</p>
+      </div>
+      <div class="card">
+        <div id="historyList"></div>
+        <button class="btn btn-secondary" id="clearHistoryBtn"
+                onclick="clearHistoryUI()"
+                style="width:100%;margin-top:16px;justify-content:center;display:none">
+          🗑️ Effacer l'historique
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section class="page" data-page="aide">
     <div class="container">
       <div class="section-head">
@@ -673,7 +678,6 @@ python crypto.py</pre>
         <h2>🆘 Aide</h2>
         <p>Besoin d'aide ? Contactez l'admin directement.</p>
       </div>
-
       <div class="card help-card">
         <div class="info">
           <h3>💬 Admin Telegram</h3>
@@ -698,20 +702,20 @@ python crypto.py</pre>
 <div class="toast" id="toast"></div>
 
 <script>
-/* =====================================================
-   ✅ URL CLOUDFLARE EFA VOARINDRA
-   ===================================================== */
+/* ===================================================== */
 const WORKER_URL = 'https://lariot-smm.lariotantsa.workers.dev';
 const AFREE_URL = 'https://raw.githubusercontent.com/Antsarivony/Approval/main/afree.json';
 
 const PENDING_KEY = 'jkbot_pending_request';
 const RESULT_KEY = 'jkbot_result';
+const HISTORY_KEY = 'jkbot_history';
 const POLL_INTERVAL = 3000;
 const POLL_MAX_COUNT = 400;
 
 let toastTimer;
 let pollTimer = null;
 let pollCount = 0;
+let polling = false;
 
 /* ========== TOAST ========== */
 function showToast(msg, type = '') {
@@ -720,6 +724,18 @@ function showToast(msg, type = '') {
   t.className = 'toast show ' + type;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function showPersistentToast(msg, type, targetHash) {
+  const t = document.getElementById('toast');
+  t.innerHTML =
+    `<span>${esc(msg)}</span>` +
+    `<a href="${targetHash}" class="toast-btn" ` +
+    `onclick="document.getElementById('toast').classList.remove('show')">Voir</a>` +
+    `<button class="toast-close" ` +
+    `onclick="document.getElementById('toast').classList.remove('show')">×</button>`;
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
 }
 
 /* ========== COPY ========== */
@@ -773,32 +789,34 @@ async function fetchAfree() {
   return await res.json();
 }
 
-/* ========== PARSE DATE ROBUSTE (Python + ISO + microsecondes) ========== */
+/* ========== PARSE DATE ROBUSTE ========== */
 function parseExpiryDate(str) {
   if (str === null || str === undefined || str === '') return null;
   const s = String(str).trim();
   if (!s) return null;
 
-  // 1) Direct
-  let d = new Date(s);
-  if (!isNaN(d.getTime())) return d;
-
-  // 2) Python "YYYY-MM-DD HH:MM:SS.ffffff" → "YYYY-MM-DDTHH:MM:SS.ffffffZ"
-  let s2 = s.replace(' ', 'T');
-  if (!/[Zz]|[+-]\d{2}:?\d{2}$/.test(s2)) s2 += 'Z';
-  d = new Date(s2);
-  if (!isNaN(d.getTime())) return d;
-
-  // 3) Truncate microseconds to 3 digits
-  s2 = s2.replace(/(\.\d{3})\d+/, '$1');
-  d = new Date(s2);
-  if (!isNaN(d.getTime())) return d;
-
-  // 4) Date only
-  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  // 1) Format Python: "YYYY-MM-DD HH:MM:SS.ffffff" ou ISO
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(.*)$/);
   if (m) {
-    d = new Date(`${m[1]}-${m[2]}-${m[3]}T23:59:59Z`);
+    const [, y, mo, da, hh, mm, ss, frac, rest] = m;
+    const ms = frac ? parseInt((frac + '000').slice(0, 3), 10) : 0;
+    let tz = (rest || '').trim();
+    if (!tz) tz = 'Z';
+    else if (!/^([Zz]|[+-]\d{2}:?\d{2})$/.test(tz)) tz = 'Z';
+    const iso = `${y}-${mo}-${da}T${hh}:${mm}:${ss}.${String(ms).padStart(3, '0')}${tz}`;
+    const d = new Date(iso);
     if (!isNaN(d.getTime())) return d;
+  }
+
+  // 2) Direct
+  const d2 = new Date(s);
+  if (!isNaN(d2.getTime())) return d2;
+
+  // 3) Date only
+  const dm = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (dm) {
+    const d3 = new Date(`${dm[1]}-${dm[2]}-${dm[3]}T23:59:59Z`);
+    if (!isNaN(d3.getTime())) return d3;
   }
   return null;
 }
@@ -925,9 +943,13 @@ function clearPending() {
   localStorage.removeItem(PENDING_KEY);
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   pollCount = 0;
+  polling = false;
 }
-function saveResult(status) {
-  localStorage.setItem(RESULT_KEY, JSON.stringify({ status, ts: Date.now() }));
+
+function saveResult(status, requestId, uid) {
+  const entry = { status, requestId, uid, ts: Date.now() };
+  localStorage.setItem(RESULT_KEY, JSON.stringify(entry));
+  saveHistoryEntry({ requestId, uid, status, ts: entry.ts });
 }
 function loadResult() {
   try {
@@ -941,8 +963,27 @@ function loadResult() {
     return data;
   } catch { return null; }
 }
-function clearResult() {
+function consumeResult() {
   localStorage.removeItem(RESULT_KEY);
+}
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function saveHistoryEntry(entry) {
+  const arr = loadHistory();
+  if (arr.some(e => e.requestId === entry.requestId && e.status === entry.status)) return;
+  arr.unshift({ ...entry, ts: entry.ts || Date.now() });
+  if (arr.length > 50) arr.length = 50;
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+}
+function clearHistory() {
+  localStorage.removeItem(HISTORY_KEY);
 }
 
 /* ========== ROUTER ========== */
@@ -950,19 +991,15 @@ function renderPage(pageName) {
   document.querySelectorAll('.page').forEach(el => {
     el.classList.toggle('active', el.dataset.page === pageName);
   });
-
   document.querySelectorAll('.nav-links a').forEach(a => {
     const navKey = a.dataset.nav;
     let active = false;
     if (navKey === pageName) active = true;
     if (navKey === 'abonnement' &&
         (pageName === 'pending' || pageName === 'approved' ||
-         pageName === 'refused' || pageName === 'abonnement')) {
-      active = true;
-    }
+         pageName === 'refused' || pageName === 'abonnement')) active = true;
     a.classList.toggle('active', active);
   });
-
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -974,18 +1011,16 @@ function updatePendingView(pending) {
 function route() {
   const hash = location.hash.replace(/^#\/?/, '');
 
-  if (!hash) { renderPage('home'); return; }
-  if (hash === 'tutoriel') { renderPage('tutoriel'); return; }
-  if (hash === 'date') { renderPage('date'); return; }
-  if (hash === 'aide') { renderPage('aide'); return; }
+  if (hash === 'tutoriel') { renderPage('tutoriel'); showResultToastIfAny(); return; }
+  if (hash === 'date') { renderPage('date'); showResultToastIfAny(); return; }
+  if (hash === 'aide') { renderPage('aide'); showResultToastIfAny(); return; }
+  if (hash === 'historique') { renderPage('historique'); renderHistory(); showResultToastIfAny(); return; }
 
   if (hash === 'abonnement') {
     const pending = loadPending();
-    if (pending) {
-      location.hash = '#/abonnement/pending';
-      return;
-    }
+    if (pending) { location.hash = '#/abonnement/pending'; return; }
     renderPage('abonnement');
+    showResultToastIfAny();
     return;
   }
 
@@ -1008,10 +1043,37 @@ function route() {
     return;
   }
 
-  if (hash === 'abonnement/approved') { renderPage('approved'); return; }
-  if (hash === 'abonnement/refused') { renderPage('refused'); return; }
+  if (hash === 'abonnement/approved') {
+    consumeResult();
+    renderPage('approved');
+    return;
+  }
 
+  if (hash === 'abonnement/refused') {
+    consumeResult();
+    renderPage('refused');
+    return;
+  }
+
+  // Home
   renderPage('home');
+  showResultToastIfAny();
+}
+
+function showResultToastIfAny() {
+  const result = loadResult();
+  if (!result) return;
+  const targetHash = result.status === 'approved'
+    ? '#/abonnement/approved'
+    : '#/abonnement/refused';
+  showPersistentToast(
+    result.status === 'approved'
+      ? '✅ Votre abonnement est activé !'
+      : '❌ Votre paiement a été refusé',
+    result.status === 'approved' ? 'success' : 'error',
+    targetHash
+  );
+  consumeResult();
 }
 
 /* ========== POLLING ========== */
@@ -1021,43 +1083,61 @@ async function pollStatus(requestId) {
     if (!res.ok) return 'pending';
     const data = await res.json();
     return data.status || 'pending';
-  } catch (e) { return 'pending'; }
+  } catch { return 'pending'; }
 }
 
 async function startPolling(requestId) {
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  if (polling) return;
+  polling = true;
+  let decided = false;
   pollCount = 0;
 
   const check = async () => {
+    if (decided) return;
     pollCount++;
     if (pollCount > POLL_MAX_COUNT) {
-      clearInterval(pollTimer);
-      pollTimer = null;
+      decided = true;
+      polling = false;
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       return;
     }
 
     const status = await pollStatus(requestId);
 
     if (status === 'approved' || status === 'refused') {
+      decided = true;
+      const pendingData = loadPending() || {};
       clearPending();
-      saveResult(status);
+      const reqId = pendingData.requestId || requestId;
+      const uid = pendingData.uid || '';
+      saveResult(status, reqId, uid);
 
       const currentHash = location.hash.replace(/^#\/?/, '');
+      const targetHash = status === 'approved'
+        ? '#/abonnement/approved'
+        : '#/abonnement/refused';
+
       if (currentHash === 'abonnement/pending') {
-        location.hash = status === 'approved'
-          ? '#/abonnement/approved'
-          : '#/abonnement/refused';
+        location.hash = targetHash;
       } else {
-        showToast(
-          status === 'approved' ? '✅ Votre abonnement est activé !' : '❌ Votre paiement a été refusé',
-          status === 'approved' ? 'success' : 'error'
+        showPersistentToast(
+          status === 'approved'
+            ? '✅ Votre abonnement est activé !'
+            : '❌ Votre paiement a été refusé',
+          status === 'approved' ? 'success' : 'error',
+          targetHash
         );
+        consumeResult();
       }
     }
   };
 
   await check();
-  pollTimer = setInterval(check, POLL_INTERVAL);
+  if (!decided) {
+    pollTimer = setInterval(check, POLL_INTERVAL);
+  } else {
+    polling = false;
+  }
 }
 
 function cancelPending() {
@@ -1073,6 +1153,10 @@ function resetPending() {
   if (f) f.reset();
   toggleProof();
   location.hash = '#/abonnement';
+}
+
+function clearResult() {
+  localStorage.removeItem(RESULT_KEY);
 }
 
 /* ========== SUBMIT ========== */
@@ -1091,17 +1175,12 @@ async function submitAbonnement(e) {
     const ptext = document.getElementById('ptext').value.trim();
     const pfile = document.getElementById('pfile').files[0];
 
-    if (!uid || !uke) {
-      showToast('ID et clé requis', 'error');
-      return false;
-    }
+    if (!uid || !uke) { showToast('ID et clé requis', 'error'); return false; }
     if (ptype === 'text' && !ptext) {
-      showToast('Entrez l\'ID de transaction ou le message', 'error');
-      return false;
+      showToast('Entrez l\'ID de transaction ou le message', 'error'); return false;
     }
     if (ptype === 'screenshot' && !pfile) {
-      showToast('Choisissez une capture d\'écran', 'error');
-      return false;
+      showToast('Choisissez une capture d\'écran', 'error'); return false;
     }
 
     const payload = { unique_id: uid, unique_key: uke, proof_type: ptype, proof_text: ptext };
@@ -1136,10 +1215,52 @@ async function submitAbonnement(e) {
   return false;
 }
 
+/* ========== HISTORIQUE ========== */
+function renderHistory() {
+  const el = document.getElementById('historyList');
+  const btn = document.getElementById('clearHistoryBtn');
+  if (!el) return;
+  const arr = loadHistory();
+  if (btn) btn.style.display = arr.length ? 'inline-flex' : 'none';
+  if (!arr.length) {
+    el.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px">📭 Aucune notification pour le moment.</p>';
+    return;
+  }
+  el.innerHTML = arr.map(h => {
+    const date = new Date(h.ts);
+    const dateStr = date.toLocaleDateString('fr-FR') + ' à ' +
+      date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    const icon = h.status === 'approved' ? '✅' : h.status === 'refused' ? '❌' : '⏳';
+    const label = h.status === 'approved' ? 'Approuvé' : h.status === 'refused' ? 'Refusé' : 'En attente';
+    const color = h.status === 'approved' ? 'var(--success)'
+      : h.status === 'refused' ? 'var(--error)' : 'var(--warn)';
+    return `<div style="padding:14px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="font-weight:700;color:${color}">${icon} ${label}</div>
+        <div style="font-size:.78rem;color:var(--muted)">${dateStr}</div>
+      </div>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:6px">
+        ${h.uid ? `👤 ${esc(h.uid)} · ` : ''}ID: <code style="color:var(--primary)">${esc(h.requestId || '—')}</code>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clearHistoryUI() {
+  if (!confirm('Effacer tout l\'historique ?')) return;
+  clearHistory();
+  renderHistory();
+  showToast('Historique effacé', 'success');
+}
+
 /* ========== INIT ========== */
 function init() {
   loadAnnonce();
   route();
+  const pending = loadPending();
+  if (pending && !polling) {
+    startPolling(pending.requestId);
+  }
 }
 
 window.addEventListener('hashchange', route);
