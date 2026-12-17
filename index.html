@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lariot SMM — Bot Crypto Mining</title>
-<meta name="description" content="Bot Telegram ho an'ny crypto mining sy tasks. Tutoriel, abonnement, date restant.">
+<title>JK Bot — Abonnement ou reabonnement</title>
+<meta name="description" content="Site Fanaovana Abonnement Afree">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,7 +32,6 @@ body::before{
 a{color:var(--primary);text-decoration:none}
 code,pre{font-family:'JetBrains Mono',monospace}
 
-/* ---------- HEADER ---------- */
 header{
   position:sticky;top:0;z-index:50;
   background:rgba(10,14,26,.75);backdrop-filter:blur(14px);
@@ -59,10 +58,8 @@ header{
 }
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 
-/* ---------- LAYOUT ---------- */
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
 
-/* ---------- HERO ---------- */
 .hero{padding:70px 0 50px;text-align:center}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;
@@ -91,19 +88,19 @@ header{
   display:inline-flex;align-items:center;gap:8px;
   padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;
   border:1px solid transparent;cursor:pointer;transition:.2s;
-  font-family:inherit;
+  font-family:inherit;text-decoration:none;
 }
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn-primary{
   background:linear-gradient(135deg,var(--primary),var(--primary-2));
   color:#fff;box-shadow:0 8px 24px rgba(6,182,212,.25);
 }
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(6,182,212,.35)}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(6,182,212,.35)}
 .btn-secondary{
   background:var(--card);color:var(--text);border-color:var(--border);
 }
 .btn-secondary:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
 
-/* ---------- ANNOUNCE BANNER ---------- */
 .annonce-wrap{padding:0 0 40px;display:none}
 .annonce-banner{
   background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.04));
@@ -117,7 +114,6 @@ header{
 }
 .annonce-content p{color:var(--text);white-space:pre-wrap;word-break:break-word}
 
-/* ---------- SECTIONS ---------- */
 .section{padding:40px 0}
 .section-head{margin-bottom:26px}
 .section-head .eyebrow{
@@ -131,9 +127,7 @@ header{
   background:var(--card);border:1px solid var(--border);
   border-radius:var(--radius);padding:24px;
 }
-.card+.card{margin-top:16px}
 
-/* ---------- STEPS (TUTORIEL) ---------- */
 .step{position:relative;padding-left:52px}
 .step+.step{margin-top:16px}
 .step-num{
@@ -169,7 +163,6 @@ header{
 }
 .pwd-box code{word-break:break-all}
 
-/* ---------- FORMS ---------- */
 .field{margin-bottom:18px}
 .field label{
   display:block;font-size:.85rem;font-weight:600;
@@ -197,7 +190,7 @@ input[type=file].input{padding:10px;cursor:pointer}
 .pay-line{
   display:flex;justify-content:space-between;gap:12px;
   padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08);
-  flex-wrap:wrap;
+  flex-wrap:wrap;align-items:center;
 }
 .pay-line:last-child{border-bottom:none}
 .pay-line .num{
@@ -205,8 +198,13 @@ input[type=file].input{padding:10px;cursor:pointer}
   display:flex;align-items:center;gap:8px;
 }
 .pay-line .name{color:var(--muted);font-size:.85rem}
+.mini-copy{
+  padding:4px 10px;font-size:.7rem;background:rgba(255,255,255,.06);
+  border:1px solid var(--border);border-radius:6px;color:var(--muted);
+  cursor:pointer;font-family:inherit;
+}
+.mini-copy:hover{background:rgba(6,182,212,.15);color:var(--primary)}
 
-/* ---------- DATE RESULT ---------- */
 .result{margin-top:16px}
 .result ul{list-style:none;padding:0}
 .result li{
@@ -222,7 +220,6 @@ input[type=file].input{padding:10px;cursor:pointer}
 .result .error-msg{color:var(--error);padding:12px 0}
 .result .success-msg{color:var(--success);padding:8px 0;font-weight:600}
 
-/* ---------- HELP ---------- */
 .help-card{
   display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   justify-content:space-between;
@@ -230,25 +227,23 @@ input[type=file].input{padding:10px;cursor:pointer}
 .help-card .info h3{font-size:1.1rem;margin-bottom:4px}
 .help-card .info p{color:var(--muted);font-size:.9rem}
 
-/* ---------- FOOTER ---------- */
 footer{
   padding:40px 0 60px;text-align:center;color:var(--muted);
   font-size:.85rem;border-top:1px solid var(--border);margin-top:40px;
 }
 footer a{font-weight:600}
 
-/* ---------- TOAST ---------- */
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
   background:var(--bg-2);border:1px solid var(--border);
   padding:12px 20px;border-radius:12px;font-size:.88rem;font-weight:500;
   box-shadow:0 10px 40px rgba(0,0,0,.5);transition:.35s cubic-bezier(.2,.8,.2,1);
-  z-index:100;
+  z-index:100;max-width:90vw;
 }
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast.success{border-color:rgba(16,185,129,.4);color:var(--success)}
+.toast.error{border-color:rgba(239,68,68,.4);color:var(--error)}
 
-/* ---------- RESPONSIVE ---------- */
 @media (max-width:640px){
   .nav{padding:12px 16px}
   .nav-links a{padding:6px 10px;font-size:.82rem}
@@ -265,10 +260,9 @@ footer a{font-weight:600}
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
 <header>
   <nav class="nav">
-    <div class="logo"><span class="logo-dot"></span>Lariot SMM</div>
+    <div class="logo"><span class="logo-dot"></span>JK BOT</div>
     <div class="nav-links">
       <a href="#tutoriel">Tutoriel</a>
       <a href="#abonnement">Abonnement</a>
@@ -278,12 +272,11 @@ footer a{font-weight:600}
   </nav>
 </header>
 
-<!-- ============ HERO ============ -->
 <section class="hero container">
   <div class="hero-badge">
-    <span class="dot"></span> Bot Telegram · Crypto Mining
+    <span class="dot"></span> Bot Telegram · Minage crypto
   </div>
-  <h1>Mining <span>crypto</span> mora<br>amin'ny finday</h1>
+  <h1>Minage <span>crypto</span> mora<br>amin'ny finday</h1>
   <p>
     Tutoriel feno, abonnement haingana, ary fanaraha-maso ny daty sisa —
     amin'ny interface mazava sy tsotra.
@@ -294,7 +287,6 @@ footer a{font-weight:600}
   </div>
 </section>
 
-<!-- ============ ANNONCE ============ -->
 <div class="container annonce-wrap" id="annonceWrap">
   <div class="annonce-banner">
     <div class="annonce-icon">📢</div>
@@ -305,7 +297,6 @@ footer a{font-weight:600}
   </div>
 </div>
 
-<!-- ============ TUTORIEL ============ -->
 <section class="section container" id="tutoriel">
   <div class="section-head">
     <div class="eyebrow">Guide</div>
@@ -320,7 +311,7 @@ footer a{font-weight:600}
       <p>Alaovy ary apetraho ao amin'ny finday ilay APK:</p>
       <a href="https://github.com/Lariot08/SMM/releases/download/v118.0/Termux_0.118.0.apk"
          target="_blank" rel="noopener" class="btn btn-primary">
-         ⬇️ Download Termux APK
+         ⬇️ Télécharger Termux APK
       </a>
     </div>
 
@@ -343,6 +334,8 @@ python pkg.py</pre>
       <p>Rehefa mangataka mot de passe izy, ampidiro ity:</p>
       <div class="pwd-box">
         <code>Bd6-9pp0000gyzIEOS</code>
+        <button class="mini-copy" data-copy="pwd-val">📋</button>
+        <input type="hidden" id="pwd-val" value="Bd6-9pp0000gyzIEOS">
       </div>
     </div>
 
@@ -361,17 +354,16 @@ python crypto.py</pre>
   </div>
 </section>
 
-<!-- ============ ABONNEMENT ============ -->
 <section class="section container" id="abonnement">
   <div class="section-head">
     <div class="eyebrow">Paiement</div>
     <h2>💳 Abonnement</h2>
-    <p>Lahatsoratra ao amin'ny admin ny preuve-nao — dia ho voamarina ao anatin'ny 24 ora.</p>
+    <p>Lahatsoratra ao amin'ny admin ny preuve-nao — ho voamarina avy hatrany ao amin'ny Telegram.</p>
   </div>
 
   <div class="card">
     <div class="pay-info">
-      <h4>💳 Sarany</h4>
+      <h4>💳 Tarif</h4>
       <div class="pay-line">
         <span class="name">Taux</span>
         <span class="num">7000 Ar / semaine · 1.6 $ / semaine</span>
@@ -380,21 +372,21 @@ python crypto.py</pre>
         <span class="name">📱 Numéro 1 — Todisoa Lariot</span>
         <span class="num">
           <code>0385983909</code>
-          <button class="copy-btn" data-copy="p1" style="position:static;padding:4px 8px;font-size:.7rem">📋</button>
+          <button class="mini-copy" data-copy="p1">📋</button>
         </span>
       </div>
       <div class="pay-line">
         <span class="name">📱 Numéro 2 — Faranirina</span>
         <span class="num">
           <code>0333233111</code>
-          <button class="copy-btn" data-copy="p2" style="position:static;padding:4px 8px;font-size:.7rem">📋</button>
+          <button class="mini-copy" data-copy="p2">📋</button>
         </span>
       </div>
       <div class="pay-line">
         <span class="name">💳 FaucetPay</span>
         <span class="num">
           <code>lariotantsa@gmail.com</code>
-          <button class="copy-btn" data-copy="p3" style="position:static;padding:4px 8px;font-size:.7rem">📋</button>
+          <button class="mini-copy" data-copy="p3">📋</button>
         </span>
       </div>
       <input type="hidden" id="p1" value="0385983909">
@@ -402,99 +394,88 @@ python crypto.py</pre>
       <input type="hidden" id="p3" value="lariotantsa@gmail.com">
     </div>
 
-    <!-- ⚠️ SOLONAO NY EMAIL: lariotantsa@gmail.com amin'ny email admin marina -->
-    <form id="abonnementForm"
-          action="https://formsubmit.co/lariotantsa@gmail.com"
-          method="POST"
-          enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="🆕 Nouvelle demande d'abonnement — Lariot SMM">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-
+    <form id="abonnementForm" onsubmit="return submitAbonnement(event)">
       <div class="field">
         <label for="uid">🪪 ID unique <span class="hint">— omen'ny admin</span></label>
-        <input class="input" type="text" id="uid" name="ID_unique" required
-               placeholder="ohatra: Lariot08" autocomplete="off">
+        <input class="input" type="text" id="uid" required
+               placeholder="Ex: joker15" autocomplete="off">
       </div>
 
       <div class="field">
         <label for="uke">🔑 Clé unique <span class="hint">— omen'ny admin</span></label>
-        <input class="input" type="text" id="uke" name="Cle_unique" required
-               placeholder="ohatra: ABC-123-XYZ" autocomplete="off">
+        <input class="input" type="text" id="uke" required
+               placeholder="Ex: ABC-123-XYZ" autocomplete="off">
       </div>
 
       <div class="field">
         <label for="ptype">📎 Preuve de paiement</label>
-        <select class="input" id="ptype" name="Type_preuve" onchange="toggleProof()">
+        <select class="input" id="ptype" onchange="toggleProof()">
           <option value="text">🆔 ID de transaction / Message</option>
-          <option value="screenshot">📸 Screenshot</option>
+          <option value="screenshot">📸 Capture d'écran</option>
         </select>
       </div>
 
       <div class="field" id="proofText">
-        <label for="ptext">🆔 ID de transaction na message</label>
-        <textarea class="input" id="ptext" name="Preuve_texte"
-                  placeholder="Ohatra: MP2401151234 na ny message payment..."></textarea>
+        <label for="ptext">🆔 ID de transaction ou message</label>
+        <textarea class="input" id="ptext"
+                  placeholder="Ex: MP2401151234 ou le message de paiement..."></textarea>
       </div>
 
       <div class="field" id="proofFile" style="display:none">
-        <label for="pfile">📸 Screenshot (sary)</label>
-        <input class="input" type="file" id="pfile" name="attachment" accept="image/*">
+        <label for="pfile">📸 Capture d'écran (image — max ~1 Mo, compressée automatiquement)</label>
+        <input class="input" type="file" id="pfile" accept="image/*">
       </div>
 
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
-        📤 Alefa ny demande
+        📤 Envoyer la demande
       </button>
       <p style="font-size:.78rem;color:var(--muted);margin-top:10px;text-align:center">
-        Tsindrio voalohany: mety hangatahana anao hanamarina ny email anao ao amin'ny FormSubmit.
+        Votre demande arrivera immédiatement sur le Telegram de l'admin.
       </p>
     </form>
   </div>
 </section>
 
-<!-- ============ DATE RESTANT ============ -->
 <section class="section container" id="date">
   <div class="section-head">
-    <div class="eyebrow">Fanaraha-maso</div>
+    <div class="eyebrow">Suivi</div>
     <h2>📅 Date restant</h2>
-    <p>Ampidiro ny ID unique-nao mba hahitana ny daty sisa tavela.</p>
+    <p>Entrez votre ID unique pour voir le temps restant.</p>
   </div>
 
   <div class="card">
     <div class="field">
       <label for="dateId">🪪 ID unique</label>
       <input class="input" type="text" id="dateId"
-             placeholder="ohatra: Lariot08" autocomplete="off">
+             placeholder="Ex: 51671" autocomplete="off">
     </div>
     <button class="btn btn-primary" onclick="checkDate()" style="width:100%;justify-content:center">
-      🔍 Jereo
+      🔍 Vérifier
     </button>
     <div class="result" id="dateResult"></div>
   </div>
 </section>
 
-<!-- ============ AIDE ============ -->
 <section class="section container" id="aide">
   <div class="section-head">
     <div class="eyebrow">Support</div>
     <h2>🆘 Aide</h2>
-    <p>Mila fanampiana? Mifandraisa amin'ny admin avy hatrany.</p>
+    <p>Besoin d'aide ? Contactez l'admin directement.</p>
   </div>
 
   <div class="card help-card">
     <div class="info">
       <h3>💬 Admin Telegram</h3>
-      <p>Valiny haingana amin'ny resaka rehetra.</p>
+      <p>Réponse rapide pour toute question.</p>
     </div>
     <a href="https://t.me/lariotrandria" target="_blank" rel="noopener" class="btn btn-primary">
-      💬 Contact Admin
+      💬 Contacter l'admin
     </a>
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
-  <p>© 2025 <strong>Lariot SMM</strong> — Powered by GitHub Pages</p>
+  <p>© 2025 <strong>JK BOT</strong> — Propulsé par GitHub Pages</p>
   <p style="margin-top:8px">
     <a href="https://t.me/lariotrandria" target="_blank" rel="noopener">Telegram</a>
   </p>
@@ -503,21 +484,23 @@ python crypto.py</pre>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ========== CONSTANTS ========== */
+/* =====================================================
+   ✅ URL CLOUDFLARE EFA VOARINDRA
+   ===================================================== */
+const WORKER_URL = 'https://lariot-smm.lariotantsa.workers.dev';
+
 const AFREE_URL = 'https://raw.githubusercontent.com/Antsarivony/Approval/main/afree.json';
 
-/* ========== TOAST ========== */
 let toastTimer;
 function showToast(msg, type = '') {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show ' + type;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ========== COPY BUTTONS ========== */
-document.querySelectorAll('.copy-btn').forEach(btn => {
+document.querySelectorAll('.copy-btn, .mini-copy').forEach(btn => {
   btn.addEventListener('click', async () => {
     const targetId = btn.dataset.copy;
     const el = document.getElementById(targetId);
@@ -525,31 +508,28 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
     const text = el.value !== undefined ? el.value : el.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      const original = btn.textContent;
+      const orig = btn.textContent;
       btn.textContent = '✅';
-      showToast('Vo-copier!', 'success');
-      setTimeout(() => btn.textContent = original, 1400);
+      showToast('Copié !', 'success');
+      setTimeout(() => btn.textContent = orig, 1400);
     } catch {
-      showToast('Tsy afaka nandika', 'error');
+      showToast('Copie impossible', 'error');
     }
   });
 });
 
-/* ========== TOGGLE PROOF INPUTS ========== */
 function toggleProof() {
   const type = document.getElementById('ptype').value;
   document.getElementById('proofText').style.display = type === 'text' ? '' : 'none';
   document.getElementById('proofFile').style.display = type === 'screenshot' ? '' : 'none';
 }
 
-/* ========== ESCAPE HTML ========== */
 function esc(s) {
   const d = document.createElement('div');
   d.textContent = s == null ? '' : String(s);
   return d.innerHTML;
 }
 
-/* ========== PARSE AFREE.JSON ========== */
 function parseAfree(data) {
   let users = {};
   let annonce = '';
@@ -567,7 +547,6 @@ function parseAfree(data) {
   return { users, annonce };
 }
 
-/* ========== LOAD ANNONCE ========== */
 async function loadAnnonce() {
   const wrap = document.getElementById('annonceWrap');
   const text = document.getElementById('annonceText');
@@ -585,13 +564,12 @@ async function loadAnnonce() {
   }
 }
 
-/* ========== CHECK DATE RESTANT ========== */
 async function checkDate() {
   const username = document.getElementById('dateId').value.trim();
   const out = document.getElementById('dateResult');
 
   if (!username) {
-    out.innerHTML = '<p class="error-msg">⚠️ Ampidiro ny ID unique azafady.</p>';
+    out.innerHTML = '<p class="error-msg">⚠️ Veuillez entrer votre ID unique.</p>';
     return;
   }
 
@@ -604,18 +582,18 @@ async function checkDate() {
     const { users } = parseAfree(data);
 
     if (!users[username]) {
-      out.innerHTML = `<p class="error-msg">⚠️ Tsy hita ny ID: <strong>${esc(username)}</strong></p>`;
+      out.innerHTML = `<p class="error-msg">⚠️ ID introuvable : <strong>${esc(username)}</strong></p>`;
       return;
     }
 
     const now = new Date();
     const items = Object.entries(users[username]);
     if (!items.length) {
-      out.innerHTML = `<p class="error-msg">⚠️ Tsy misy clé voasoratra ho an'ny <strong>${esc(username)}</strong>.</p>`;
+      out.innerHTML = `<p class="error-msg">⚠️ Aucune clé pour <strong>${esc(username)}</strong>.</p>`;
       return;
     }
 
-    let html = `<p class="success-msg">📅 Date restant ho an'ny ${esc(username)}</p><ul>`;
+    let html = `<p class="success-msg">📅 Date restant pour ${esc(username)}</p><ul>`;
     for (const [key, info] of items) {
       let status = '❓';
       let remaining = 'Inconnu';
@@ -654,11 +632,108 @@ async function checkDate() {
     out.innerHTML = html;
   } catch (e) {
     console.error(e);
-    out.innerHTML = `<p class="error-msg">⚠️ Tsy afaka naka ny angona. Andramo indray.</p>`;
+    out.innerHTML = `<p class="error-msg">⚠️ Impossible de charger les données. Réessayez.</p>`;
   }
 }
 
-/* ========== INIT ========== */
+async function compressImg(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onerror = reject;
+    r.onload = e => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        let { width: w, height: h } = img;
+        const max = 1200;
+        if (w > h && w > max) { h = h * max / w; w = max; }
+        else if (h > w && h > max) { w = w * max / h; h = max; }
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.toBlob(blob => {
+          if (!blob) return reject(new Error('Compression échouée'));
+          const r2 = new FileReader();
+          r2.onload = e2 => resolve(e2.target.result.split(',')[1]);
+          r2.onerror = reject;
+          r2.readAsDataURL(blob);
+        }, 'image/jpeg', 0.75);
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+async function submitAbonnement(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type=submit]');
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Envoi...';
+
+  try {
+    const uid = document.getElementById('uid').value.trim();
+    const uke = document.getElementById('uke').value.trim();
+    const ptype = document.getElementById('ptype').value;
+    const ptext = document.getElementById('ptext').value.trim();
+    const pfile = document.getElementById('pfile').files[0];
+
+    if (!uid || !uke) {
+      showToast('ID et clé requis', 'error');
+      btn.disabled = false;
+      btn.textContent = orig;
+      return false;
+    }
+    if (ptype === 'text' && !ptext) {
+      showToast('Entrez l\'ID de transaction ou le message', 'error');
+      btn.disabled = false;
+      btn.textContent = orig;
+      return false;
+    }
+    if (ptype === 'screenshot' && !pfile) {
+      showToast('Choisissez une capture d\'écran', 'error');
+      btn.disabled = false;
+      btn.textContent = orig;
+      return false;
+    }
+
+    const payload = {
+      unique_id: uid,
+      unique_key: uke,
+      proof_type: ptype,
+      proof_text: ptext,
+    };
+    if (ptype === 'screenshot' && pfile) {
+      payload.proof_image_base64 = await compressImg(pfile);
+    }
+
+    const res = await fetch(`${WORKER_URL}/api/abonnement`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json();
+
+    if (res.ok && data.ok) {
+      showToast('✅ Reçu ! L\'admin va vérifier sur Telegram.', 'success');
+      form.reset();
+      toggleProof();
+    } else {
+      showToast('⚠️ ' + (data.error || 'Une erreur est survenue'), 'error');
+    }
+  } catch (err) {
+    console.error(err);
+    showToast('⚠️ Envoi impossible. Vérifiez votre connexion.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
+  return false;
+}
+
 loadAnnonce();
 </script>
 </body>
